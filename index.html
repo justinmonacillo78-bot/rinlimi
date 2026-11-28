@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, On Your Birthday</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
+    <source src="music/song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music toggle -->
+  <button id="musicBtn" aria-label="Music">
+    <span class="music-icon">♪</span>
+    <span class="music-bars"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- =============================================
+       THE BOOK — all pages live inside this wrapper
+       ============================================= -->
+  <main class="book" id="book">
+
+    <!-- ================= PAGE 1 — HERO ================= -->
+    <section class="page is-active" data-page="1">
+      <div class="page-bg page-bg-cream"></div>
+
+      <img src="images/flower-left.png" alt="" class="deco flower-top-left" />
+      <img src="images/flower-right.png" alt="" class="deco flower-bottom-right" />
+
+      <div class="page-content hero-content">
+        <p class="eyebrow">— A little something for you —</p>
+        <h1 class="hero-title">
+          Happy Birthday,<br>
+          <em>Beautiful.</em>
+        </h1>
+        <p class="subtitle">
+          I couldn't fit everything I feel into a card,<br>
+          so I made you a small book instead.<br>
+          There are five pages. Take your time.
+        </p>
+
+        <button class="cta" data-goto="2">
+          <span>Begin</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <p class="page-count">page one of six</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2 — CAKE ================= -->
+    <section class="page" data-page="2">
+      <div class="page-bg page-bg-deep"></div>
+      <img src="images/flower-extra.png" alt="" class="deco flower-top-right-sm" />
+
+      <div class="page-content">
+        <p class="eyebrow">— First —</p>
+        <h2 class="page-title">Make a wish.</h2>
+        <p class="page-sub">
+          Close your eyes. Think of the thing you want most.<br>
+          Then tap the cake — I'll help it along.
+        </p>
+
+        <div class="cake-stage" id="cakeStage" onclick="blowCandles()">
+          <div class="cake-glow"></div>
+          <img src="images/cake.png" alt="Birthday Cake" class="cake-img" />
+          <div class="candles" id="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+        </div>
+        <p class="cake-hint" id="cakeHint">tap to blow out the candles</p>
+
+        <div class="page-nav">
+          <button class="cta cta-ghost" data-goto="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Back</span>
+          </button>
+          <button class="cta" data-goto="3">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="page-count">page two of six</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3 — LETTERS ================= -->
+    <section class="page" data-page="3">
+      <div class="page-bg page-bg-cream"></div>
+
+      <div class="page-content page-content-wide">
+        <p class="eyebrow">— Second —</p>
+        <h2 class="page-title">Things I never said out loud.</h2>
+        <p class="page-sub">Four letters. One heart. All yours.</p>
+
+        <div class="letters-grid">
+          <button class="letter" onclick="openLetter(0)">
+            <div class="letter-number">No. 01</div>
+            <div class="letter-seal">♡</div>
+            <h3>If you only knew</h3>
+            <span class="letter-open">Open →</span>
+          </button>
+          <button class="letter" onclick="openLetter(1)">
+            <div class="letter-number">No. 02</div>
+            <div class="letter-seal">♡</div>
+            <h3>What you do to my heart</h3>
+            <span class="letter-open">Open →</span>
+          </button>
+          <button class="letter" onclick="openLetter(2)">
+            <div class="letter-number">No. 03</div>
+            <div class="letter-seal">♡</div>
+            <h3>The version of me with you</h3>
+            <span class="letter-open">Open →</span>
+          </button>
+          <button class="letter" onclick="openLetter(3)">
+            <div class="letter-number">No. 04</div>
+            <div class="letter-seal">♡</div>
+            <h3>What forever means to me</h3>
+            <span class="letter-open">Open →</span>
+          </button>
+        </div>
+
+        <div class="page-nav">
+          <button class="cta cta-ghost" data-goto="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Back</span>
+          </button>
+          <button class="cta" data-goto="4">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="page-count">page three of six</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4 — FLOWERS ================= -->
+    <section class="page" data-page="4">
+      <div class="page-bg page-bg-deep"></div>
+
+      <div class="page-content">
+        <p class="eyebrow">— Third —</p>
+        <h2 class="page-title">Flowers that never fade.</h2>
+        <p class="page-sub">
+          These won't wilt. Neither will the reason I gave them.<br>
+          Pick one — each means something.
+        </p>
+
+        <div class="flowers-row">
+          <div class="flower-pick" onclick="revealFlower(0)">
+            <div class="flower-visual"><img src="images/flower-left.png" alt="" /></div>
+            <span class="flower-label">the rose</span>
+          </div>
+          <div class="flower-pick" onclick="revealFlower(1)">
+            <div class="flower-visual"><img src="images/flower-right.png" alt="" /></div>
+            <span class="flower-label">the peony</span>
+          </div>
+          <div class="flower-pick" onclick="revealFlower(2)">
+            <div class="flower-visual"><img src="images/flower-extra.png" alt="" /></div>
+            <span class="flower-label">the blossom</span>
+          </div>
+        </div>
+
+        <div class="flower-note" id="flowerNote">
+          <p class="flower-note-placeholder">pick a flower, love —</p>
+          <p class="flower-note-text" id="flowerNoteText"></p>
+        </div>
+
+        <div class="page-nav">
+          <button class="cta cta-ghost" data-goto="3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Back</span>
+          </button>
+          <button class="cta" data-goto="5">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="page-count">page four of six</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5 — PHOTOS ================= -->
+    <section class="page" data-page="5">
+      <div class="page-bg page-bg-cream"></div>
+
+      <div class="page-content page-content-wide">
+        <p class="eyebrow">— Fourth —</p>
+        <h2 class="page-title">The moments I keep.</h2>
+        <p class="page-sub">If I had to sum up "us" in four frames — it'd look like this.</p>
+
+        <div class="photo-grid">
+          <figure class="photo" onclick="openLightbox('images/photo1.jpg')">
+            <img src="images/photo1.jpg" alt="" />
+            <figcaption>the beginning</figcaption>
+          </figure>
+          <figure class="photo" onclick="openLightbox('images/photo2.jpg')">
+            <img src="images/photo2.jpg" alt="" />
+            <figcaption>that laugh</figcaption>
+          </figure>
+          <figure class="photo" onclick="openLightbox('images/photo3.jpg')">
+            <img src="images/photo3.jpg" alt="" />
+            <figcaption>my favorite afternoon</figcaption>
+          </figure>
+          <figure class="photo" onclick="openLightbox('images/photo4.jpg')">
+            <img src="images/photo4.jpg" alt="" />
+            <figcaption>you, being you</figcaption>
+          </figure>
+        </div>
+
+        <div class="page-nav">
+          <button class="cta cta-ghost" data-goto="4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Back</span>
+          </button>
+          <button class="cta" data-goto="6">
+            <span>One last page</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+        <p class="page-count">page five of six</p>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6 — THE END ================= -->
+    <section class="page page-end" data-page="6">
+      <div class="page-bg page-bg-dark"></div>
+
+      <div class="page-content">
+        <p class="eyebrow light">— The End (for now) —</p>
+        <h2 class="end-title">
+          Thank you for being<br>
+          <em>my favorite person.</em>
+        </h2>
+        <p class="end-text">
+          Happy birthday, love. I hope this year is kind to you —<br>
+          and I hope I get to be right there for all of it.
+        </p>
+
+        <div class="video-frame">
+          <video controls poster="images/portrait.jpg">
+            <source src="videos/video.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <button class="end-heart" onclick="burstHearts(this)">
+          <span>♡</span>
+          <p>tap this, one last time</p>
+        </button>
+
+        <div class="page-nav page-nav-center">
+          <button class="cta cta-ghost cta-light" data-goto="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/>
+            </svg>
+            <span>Start again</span>
+          </button>
+        </div>
+        <p class="page-count light">page six of six — with all my heart</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ LETTER MODAL ============ -->
+  <div class="letter-modal" id="letterModal">
+    <div class="letter-modal-backdrop" onclick="closeLetter()"></div>
+    <div class="letter-paper">
+      <button class="letter-close" onclick="closeLetter()">×</button>
+      <p class="letter-eyebrow" id="letterEyebrow"></p>
+      <h2 class="letter-heading" id="letterHeading"></h2>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sig" id="letterSig"></p>
+    </div>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
