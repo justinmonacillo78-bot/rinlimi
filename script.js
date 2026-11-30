@@ -1,6 +1,6 @@
 /* =========================================================
-   Birthday Book — page transitions (no scroll)
-   Letters = Pack B (Romantic & Intimate)
+   Birthday Book — page transitions (button only)
+   Letters rewritten naturally (keeps Bisaya/Tagalog voice)
    ========================================================= */
 
 // ============ MUSIC ============
@@ -29,13 +29,13 @@ document.body.addEventListener('click', () => {
 }, { once: true });
 
 // =========================================================
-// PAGE NAVIGATION
+// PAGE NAVIGATION (Buttons only)
 // =========================================================
 const pages = document.querySelectorAll('.page');
 let currentPage = 1;
 let isTransitioning = false;
 
-function goToPage(target, direction) {
+function goToPage(target) {
   if (isTransitioning) return;
   const t = parseInt(target, 10);
   if (t === currentPage || !t) return;
@@ -70,81 +70,58 @@ document.querySelectorAll('[data-goto]').forEach(btn => {
   });
 });
 
+// Close modals on Escape
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight' || e.key === ' ') {
-    if (document.activeElement.tagName === 'INPUT') return;
-    if (currentPage < pages.length) goToPage(currentPage + 1);
-  }
-  if (e.key === 'ArrowLeft') {
-    if (currentPage > 1) goToPage(currentPage - 1);
-  }
   if (e.key === 'Escape') {
     closeLetter();
     closeLightbox();
   }
 });
 
-// swipe support (mobile)
-let touchStartX = 0;
-let touchEndX = 0;
-document.addEventListener('touchstart', (e) => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-document.addEventListener('touchend', (e) => {
-  touchEndX = e.changedTouches[0].screenX;
-  const diff = touchStartX - touchEndX;
-  if (Math.abs(diff) < 60) return;
-  if (document.querySelector('.letter-modal.open')) return;
-  if (document.querySelector('.lightbox.open')) return;
-  if (diff > 0) {
-    if (currentPage < pages.length) goToPage(currentPage + 1);
-  } else {
-    if (currentPage > 1) goToPage(currentPage - 1);
-  }
-}, { passive: true });
-
 // =========================================================
-// CAKE
+// ENVELOPE (Page 3)
 // =========================================================
-function blowCandles() {
-  const candles = document.getElementById('candles');
-  const hint = document.getElementById('cakeHint');
-  if (candles.classList.contains('blown')) return;
-  candles.classList.add('blown');
-  hint.textContent = "wish granted, love ♡";
-  burstHeartsAt(window.innerWidth / 2, window.innerHeight / 2);
+function openEnvelope() {
+  const wrap = document.getElementById('envelopeWrap');
+  if (!wrap) return;
+  if (wrap.classList.contains('opened')) return;
+  wrap.classList.add('opened');
 }
 
 // =========================================================
-// LETTERS — PACK B (Romantic & Intimate)
+// LETTERS
 // =========================================================
 const letters = [
   {
     eyebrow: "Letter No. 01",
-    heading: "If you only knew",
+    heading: "I miss you",
     body: `
-      <p>If you only knew how often I think about you — not in a dramatic way, just in the small, ordinary moments. When I'm making coffee. When I'm driving. When something funny happens and my first thought is <em>I can't wait to tell her</em>.</p>
-      <p>You're threaded through my whole day. Quietly. Constantly. Sweetly.</p>
-      <p>If you only knew — but I hope, a little, you already do.</p>
+      <p>Hi, kumusta?</p>
+      <p>Long time no communication. Haha.</p>
+      <p>You know what is so weird? I've reached the point where something funny happens and I go to tell you and then I remember I'm not telling you. And it just kind of sits there.</p>
+      <p>The worst part is I want to message you. I've opened our chat so many times. I just look at it. I type something out, then delete it. I don't know why. I just feel like I can't like it's not my place right now, or I'll say the wrong thing, or it won't come out the way I mean it. So I don't send anything. And then I miss you even more.</p>
+      <p>I don't really have a point here. I just wanted you to know. That's all. I wanted you to know that you're on my mind, even when I'm quiet about it.</p>
+      <p>I miss you so much langg. I hope you're doing okay.</p>
     `,
-    sig: "— you're everywhere in my day."
+    sig: "— I really do miss you."
   },
   {
     eyebrow: "Letter No. 02",
     heading: "What you do to my heart",
     body: `
-      <p>You make it bigger. That's the simplest way to say it.</p>
-      <p>Before you, I thought I knew what love felt like. You showed me it's softer than that. Quieter. More patient. More fun. More <em>mine</em>.</p>
-      <p>You didn't change my heart. You just taught it a new rhythm — and now it only knows how to beat in time with yours.</p>
+      <p>I don't really know how to explain this HAHAHA. But I'll try.</p>
+      <p>You make my heart bigger. That's the simplest way I can say it. You teach me a lot of things, dili nalang nako usa-usahon kay taas na kaayo HAHAHA.</p>
+      <p>Before you, I thought I knew what love felt like. I thought it was supposed to be loud and serious and complicated. You showed me it's softer than that. Bisag usahay grabe kaykag kasuko samot nag gutom HAHAHA, but I know when you get like that and say things that sting a little, it's okay. I know you didn't mean it. Usahay lang gyud madala kas emotions nimo.</p>
+      <p>I hope you're smiling right now. Even a little. Because that's the whole point of this letter. I just wanted to make you smile again. That's it.</p>
     `,
-    sig: "— you taught my heart a new song."
+    sig: "— you make me smile too. all the time."
   },
   {
     eyebrow: "Letter No. 03",
     heading: "The version of me with you",
     body: `
-      <p>I'm better with you. Not in the way songs are written — in a smaller, realer way.</p>
-      <p>I'm more patient. I laugh more. I notice things I used to walk past — the light in a room, the way a good cup of coffee tastes when someone is sitting across from me.</p>
+      <p>I'm so much better with you.</p>
+      <p>I'm more patient. I laugh more. I feel like I can do everything if I have you.</p>
       <p>You didn't fix me. You just reminded me of the version of myself I actually like.</p>
     `,
     sig: "— thank you for that."
@@ -153,9 +130,9 @@ const letters = [
     eyebrow: "Letter No. 04",
     heading: "What forever means to me",
     body: `
-      <p>Forever is a big word. I want to be careful with it.</p>
-      <p>So let me be specific: I want to be there for the boring days. The sick days. The days where we can't agree on dinner, and the days where we don't even have to talk, because we know.</p>
-      <p>If that's what forever is — then yes. I want it with you. Every ordinary, perfect day of it.</p>
+      <p>Forever is a big word, samot na sa situation nato na walay kasiguruhan. But I'm willing to wait.</p>
+      <p>I want to be there for the boring days. The sick days. The days where we can't agree on dinner, and the days where we don't even have to talk, because we know.</p>
+      <p>If that's what forever is, then yes. I want it with you langg.</p>
     `,
     sig: "— always, always yours."
   }
@@ -183,7 +160,7 @@ function closeLetter() {
 // FLOWERS
 // =========================================================
 const flowerNotes = [
-  "A rose, because you're the softest thing that's ever happened to me — and also the most unforgettable.",
+  "A rose, because you're the softest thing that's ever happened to me and also the most unforgettable.",
   "A peony, because they only bloom for a little while, and I think the whole point is to notice them while they're here. I noticed you. I never stopped.",
   "A blossom, because it's the flower that comes back every spring. Like how I feel about you, again and again, in every season."
 ];
