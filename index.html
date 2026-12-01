@@ -695,7 +695,7 @@
     }
 
     /* =========================================================
-       ENVELOPE — Page 3 greeting
+       ENVELOPE — Page 3 greeting (FIXED FOR PERFECT SCROLLING)
        ========================================================= */
     .envelope-wrap {
       display: flex;
@@ -705,12 +705,14 @@
       margin: 20px auto 40px;
       perspective: 1400px;
       cursor: pointer;
+      /* Give the wrapper enough room to hold the opened letter */
+      min-height: 500px; 
     }
 
     .envelope {
       position: relative;
-      width: clamp(280px, 34vw, 380px);
-      height: clamp(190px, 22vw, 250px);
+      width: clamp(340px, 48vw, 540px);
+      height: clamp(230px, 32vw, 360px);
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -800,21 +802,31 @@
       border-radius: 4px;
       z-index: 2;
       transform: translateY(0);
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), z-index 0s;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), z-index 0s, height 0.3s ease;
       overflow: hidden;
       box-shadow: 0 6px 18px rgba(46, 40, 35, 0.12);
+      height: 0; /* Starts at 0 to stay hidden inside envelope */
     }
 
     .letter-inner {
-      padding: 28px 30px 24px;
+      padding: 30px 34px 26px;
       text-align: left;
       height: 100%;
-      overflow-y: auto;
+      overflow-y: auto; /* Single scrollbar here */
       opacity: 0;
       transition: opacity 0.5s 0.3s;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink-soft) rgba(250, 245, 236, 0.5);
     }
-    .letter-inner::-webkit-scrollbar { width: 4px; }
-    .letter-inner::-webkit-scrollbar-thumb { background: var(--line); border-radius: 2px; }
+    .letter-inner::-webkit-scrollbar { width: 8px; }
+    .letter-inner::-webkit-scrollbar-thumb { 
+      background: var(--ink-soft); 
+      border-radius: 4px; 
+    }
+    .letter-inner::-webkit-scrollbar-track { 
+      background: rgba(250, 245, 236, 0.5); 
+      border-radius: 4px; 
+    }
 
     .letter-to {
       font-family: var(--serif-alt);
@@ -825,17 +837,17 @@
     }
     .letter-name {
       font-family: var(--serif);
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 400;
       color: var(--rose-deep);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .letter-greeting {
       font-family: var(--serif-alt);
-      font-size: 1rem;
-      line-height: 1.75;
+      font-size: 1.08rem;
+      line-height: 1.8;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .letter-sign {
       font-family: var(--hand);
@@ -862,23 +874,20 @@
       transform: translate(-50%, -50%) scale(0.5);
     }
     .envelope-wrap.opened .envelope-letter {
-      transform: translateY(-115%);
+      /* Bring the letter down just enough to sit perfectly over the envelope */
+      transform: translateY(-60%);
       z-index: 8;
       box-shadow: 0 20px 40px rgba(46, 40, 35, 0.25);
-      overflow: visible;
+      /* Give it a fixed height and make it a flex container so inner scrolls */
+      height: 380px; 
+      max-height: 55vh;
+      overflow: hidden; 
     }
     .envelope-wrap.opened .letter-inner {
       opacity: 1;
-      overflow-y: auto;
     }
     .envelope-wrap.opened .envelope-hint {
       opacity: 0;
-    }
-    .envelope-wrap.opened .envelope-letter {
-      min-height: 100%;
-      bottom: auto;
-      height: auto;
-      max-height: 380px;
     }
 
     @media (max-width: 780px) {
@@ -894,10 +903,16 @@
       .letter-paper::before { inset: 12px; }
       .flower-note { padding: 28px 22px; }
       .video-frame { max-width: 100%; }
-      .envelope-wrap.opened .envelope-letter { max-height: 320px; }
-      .letter-inner { padding: 22px 22px 18px; }
-      .letter-name { font-size: 1.2rem; }
-      .letter-greeting { font-size: 0.95rem; }
+      
+      /* Adjust height for mobile screens */
+      .envelope-wrap { min-height: 400px; }
+      .envelope-wrap.opened .envelope-letter { 
+        height: 320px; 
+        max-height: 50vh;
+      }
+      .letter-inner { padding: 24px 24px 20px; }
+      .letter-name { font-size: 1.3rem; }
+      .letter-greeting { font-size: 1rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1015,17 +1030,17 @@
             <div class="envelope-back"></div>
             <div class="envelope-letter">
               <div class="letter-inner">
-                <p class="letter-to">To the prettiest girl in the world,</p>
-                <h3 class="letter-name">Renlie Mae C. Oracion (Langg)</h3>
+                <p class="letter-to">To my,</p>
+                <h3 class="letter-name">Langglangg</h3>
                 <p class="letter-greeting">
                   I know we don't talk anymore, and I'm not trying to change that or make this weird.
                   I just couldn't let your birthday pass without doing something.
                 </p>
                 <p class="letter-greeting">
-                  I hope you have a great year langg. I hope you laugh more than you cry, that you find joy in the little things, and that you feel loved and appreciated every single day. You deserve it.
+                  I hope you have a great year langg guwanga na sa langglangg nako ey HAHAHAHA. I hope you laugh more than you cry, that you find joy in the little things, and that you feel loved and appreciated every single day. You deserve it.
                 </p>
                 <p class="letter-greeting">
-                  You deserve a good year, langg. You deserve happiness, love, and all the good things life has to offer. I hope this year brings you closer to your dreams and fills your heart with warmth.
+                  You deserve a good year langg. You deserve happiness, love, and all the good things life has to offer. I hope this year brings you closer to your dreams and fills your heart with warmth.
                   Just know that even if we don't talk, I still wish you the best. Always.
                 </p>
                 <p class="letter-greeting">
@@ -1162,7 +1177,7 @@
           <em>my favorite person.</em>
         </h2>
         <p class="end-text">
-          Happy birthday, langg. I hope this year is kind to you <br>
+          Happy birthday langg. I hope this year is kind to you <br>
           and I hope I get to be right there for all of it.
         </p>
 
